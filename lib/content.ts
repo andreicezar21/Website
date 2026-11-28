@@ -36,8 +36,57 @@ export interface Project {
   abstract: string;
   pdf: string; // drop the file in public/projects/ and point this at it
   thumb: string; // first-page preview (public/projects/thumbs/), links to the pdf
-  motif: "node" | "cusp" | "lemniscate" | "trifolium" | "group" | "pi" | "grid" | "scatter";
+  motif:
+    | "node"
+    | "cusp"
+    | "lemniscate"
+    | "trifolium"
+    | "group"
+    | "pi"
+    | "grid"
+    | "scatter"
+    | "frobenius"
+    | "perm";
+  status?: string; // short mono badge, e.g. "Preprint · not refereed"
+  links?: { label: string; href: string }[]; // extra downloads (code, sources) after the PDF button
 }
+
+// Original results — shown in their own section above the CV.
+export const research: Project[] = [
+  {
+    title: "The 5-Sparsity of Xⁿ − 1 over 𝔽₂",
+    coauthors: "A. C. Dragomir",
+    venue: "Research note · formalized in Lean 4",
+    year: "2026",
+    status: "Preprint · not refereed",
+    abstract:
+      "Classifies the n for which every irreducible factor of Xⁿ − 1 over 𝔽₂ has at most five terms: writing n = 2ᵏm with m odd, this happens exactly when rad(m) ∈ {1, 3, 5, 7, 15, 21, 31, 73}. The key tool is a cubing transform sending the minimal polynomial of ζ to that of ζ³, which turns the infinite problem into an exact, finite linear-algebra computation; the prime 73 survives as a sporadic exception. The algebraic core is formalized in Lean 4 with Mathlib.",
+    pdf: "/projects/sparse5-F2.pdf",
+    thumb: "/projects/thumbs/sparse5-F2.png",
+    motif: "frobenius",
+    links: [
+      { label: "Lean 4 project", href: "/projects/files/sparse5-F2-lean.zip" },
+      { label: "Scripts", href: "/projects/files/sparse5-F2-scripts.zip" },
+      { label: "LaTeX", href: "/projects/files/sparse5-F2-source.zip" },
+    ],
+  },
+  {
+    title: "On Two Digit Patterns for Hou's Polynomial: Answers to Questions 6.1 and 6.3 of Fernando–Kousik",
+    coauthors: "A. C. Dragomir",
+    venue: "Research note · permutation polynomials",
+    year: "2026",
+    status: "Preprint · not refereed",
+    abstract:
+      "Answers two open questions from Fernando–Kousik (arXiv:2606.01037) on when Hou's polynomial g_{n,q} permutes the field with qᵉ elements. Question 6.1 is settled completely: g_{n,q} is a permutation exactly when q = 4 and 4 | e, or e = 4 and q ≢ 3 (mod 5). Question 6.3 is settled except for some cases with e = 4 and q ≥ 2³³. The proof reduces to a map on a small subspace; at e = 4 it becomes the power map z ↦ z^(−(q+2)) on the (q²+1)-th roots of unity.",
+    pdf: "/projects/gnq-Q61-Q63.pdf",
+    thumb: "/projects/thumbs/gnq-Q61-Q63.png",
+    motif: "perm",
+    links: [
+      { label: "Scripts & certificates", href: "/projects/files/gnq-Q61-Q63-scripts.zip" },
+      { label: "LaTeX", href: "/projects/files/gnq-Q61-Q63-source.zip" },
+    ],
+  },
+];
 
 export const projects: Project[] = [
   {

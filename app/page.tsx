@@ -10,6 +10,7 @@ import PhotoFrame from "@/components/PhotoFrame";
 import {
   site,
   about,
+  research,
   projects,
   cv,
   cvPdf,
@@ -18,6 +19,7 @@ import {
   links,
   asset,
   type CvEntry,
+  type Project,
 } from "@/lib/content";
 
 const cvSections: { label: string; entries: CvEntry[] }[] = [
@@ -26,6 +28,44 @@ const cvSections: { label: string; entries: CvEntry[] }[] = [
   { label: "Awards & Honors", entries: cv.awards },
   { label: "Teaching", entries: cv.teaching },
 ];
+
+function PaperCard({ p }: { p: Project }) {
+  return (
+    <article className="paper" data-reveal>
+      <div className="paper-motif">
+        <CurveMotif kind={p.motif} />
+      </div>
+      <div>
+        <h3>{p.title}</h3>
+        <div className="paper-meta">
+          {p.coauthors} · {p.venue} · {p.year}
+        </div>
+        {p.status && <div className="paper-status">{p.status}</div>}
+        <p className="paper-abs">{p.abstract}</p>
+        <div className="paper-links">
+          <a className="btn" href={asset(p.pdf)} target="_blank" rel="noreferrer">
+            PDF ↗
+          </a>
+          {p.links?.map((l) => (
+            <a className="btn ghost" href={asset(l.href)} key={l.label} download>
+              {l.label} ↓
+            </a>
+          ))}
+        </div>
+      </div>
+      <a
+        className="paper-thumb"
+        href={asset(p.pdf)}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${p.title} (PDF)`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(p.thumb)} alt={`First page of ${p.title}`} loading="lazy" />
+      </a>
+    </article>
+  );
+}
 
 export default function Page() {
   return (
@@ -78,10 +118,29 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="block" id="cv">
+        <section className="block" id="research">
           <div className="wrap">
             <div className="sec-head" data-reveal>
               <span className="sec-index">§2</span>
+              <h2>Research</h2>
+              <span className="sec-sub">irreducible factors</span>
+            </div>
+            <p className="sec-note" data-reveal>
+              Original results, posted as preprints. They have not been refereed; code and
+              computer-verification scripts are linked from each one.
+            </p>
+            <div className="papers">
+              {research.map((p) => (
+                <PaperCard p={p} key={p.pdf} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="block" id="cv">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <span className="sec-index">§3</span>
               <h2>Curriculum Vitae</h2>
               <span className="sec-sub">invariants</span>
             </div>
@@ -134,39 +193,13 @@ export default function Page() {
         <section className="block" id="projects">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-index">§3</span>
+              <span className="sec-index">§4</span>
               <h2>Projects</h2>
               <span className="sec-sub">vanishing loci</span>
             </div>
             <div className="papers">
-              {projects.map((p, i) => (
-                <article className="paper" data-reveal key={i}>
-                  <div className="paper-motif">
-                    <CurveMotif kind={p.motif} />
-                  </div>
-                  <div>
-                    <h3>{p.title}</h3>
-                    <div className="paper-meta">
-                      {p.coauthors} · {p.venue} · {p.year}
-                    </div>
-                    <p className="paper-abs">{p.abstract}</p>
-                    <div className="paper-links">
-                      <a className="btn" href={asset(p.pdf)} target="_blank" rel="noreferrer">
-                        PDF ↗
-                      </a>
-                    </div>
-                  </div>
-                  <a
-                    className="paper-thumb"
-                    href={asset(p.pdf)}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open ${p.title} (PDF)`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={asset(p.thumb)} alt={`First page of ${p.title}`} loading="lazy" />
-                  </a>
-                </article>
+              {projects.map((p) => (
+                <PaperCard p={p} key={p.pdf} />
               ))}
             </div>
           </div>
@@ -175,7 +208,7 @@ export default function Page() {
         <section className="block" id="courses">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-index">§4</span>
+              <span className="sec-index">§5</span>
               <h2>Courses</h2>
               <span className="sec-sub">the syllabus</span>
             </div>
@@ -212,7 +245,7 @@ export default function Page() {
         <section className="contact" id="contact">
           <div className="wrap">
             <div className="contact-head" data-reveal>
-              <span className="sec-index">§5</span>
+              <span className="sec-index">§6</span>
               <h2>Contact</h2>
             </div>
             <div className="constellation-box" data-reveal>

@@ -191,6 +191,85 @@ function drawScatter(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.shadowBlur = 0;
 }
 
+// Faint 73rd roots of unity; one Frobenius orbit ζ, ζ², ζ⁴, … (ord₇₃ 2 = 9)
+// traced in accent — the 9 roots of one irreducible factor of Φ₇₃ over 𝔽₂.
+function drawFrobenius(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const r = (Math.min(w, h) - 26) / 2;
+  const at = (k: number): Pt => [
+    w / 2 + r * Math.cos((2 * Math.PI * k) / 73),
+    h / 2 - r * Math.sin((2 * Math.PI * k) / 73),
+  ];
+  ctx.fillStyle = ACCENT_FAINT;
+  for (let k = 0; k < 73; k++) {
+    ctx.beginPath();
+    ctx.arc(...at(k), 0.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const orbit: number[] = [];
+  for (let i = 0, k = 1; i < 9; i++, k = (2 * k) % 73) orbit.push(k);
+
+  ctx.strokeStyle = ACCENT;
+  ctx.lineWidth = 1.3;
+  ctx.shadowColor = ACCENT_GLOW;
+  ctx.shadowBlur = 7;
+  ctx.beginPath();
+  orbit.forEach((k, i) => (i === 0 ? ctx.moveTo(...at(k)) : ctx.lineTo(...at(k))));
+  ctx.closePath(); // 2⁹ ≡ 1 (mod 73)
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = BLUE;
+  for (const k of orbit.slice(1)) {
+    ctx.beginPath();
+    ctx.arc(...at(k), 1.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = VIOLET; // ζ itself
+  ctx.beginPath();
+  ctx.arc(...at(orbit[0]), 2.4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// The permutation z ↦ z^(−(q+2)) of μ₁₇ (q = 4): chord from ωᵏ to ω^(−6k mod 17).
+// Fixed point z = 1 in violet.
+function drawPerm(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const n = 17;
+  const r = (Math.min(w, h) - 26) / 2;
+  const at = (k: number): Pt => [
+    w / 2 + r * Math.cos((2 * Math.PI * k) / n),
+    h / 2 - r * Math.sin((2 * Math.PI * k) / n),
+  ];
+  ctx.strokeStyle = ACCENT_FAINT;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = ACCENT;
+  ctx.lineWidth = 1.1;
+  ctx.shadowColor = ACCENT_GLOW;
+  ctx.shadowBlur = 6;
+  for (let k = 1; k < n; k++) {
+    const img = (((-6 * k) % n) + n) % n;
+    ctx.beginPath();
+    ctx.moveTo(...at(k));
+    ctx.lineTo(...at(img));
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = BLUE;
+  for (let k = 1; k < n; k++) {
+    ctx.beginPath();
+    ctx.arc(...at(k), 1.7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = VIOLET;
+  ctx.beginPath();
+  ctx.arc(...at(0), 2.4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 export default function CurveMotif({ kind }: { kind: Project["motif"] }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
@@ -207,11 +286,20 @@ export default function CurveMotif({ kind }: { kind: Project["motif"] }) {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    if (kind === "group" || kind === "pi" || kind === "grid" || kind === "scatter") {
+    if (
+      kind === "group" ||
+      kind === "pi" ||
+      kind === "grid" ||
+      kind === "scatter" ||
+      kind === "frobenius" ||
+      kind === "perm"
+    ) {
       ctx.clearRect(0, 0, w, h);
       if (kind === "group") drawGroup(ctx, w, h);
       else if (kind === "pi") drawPi(ctx, w, h);
       else if (kind === "scatter") drawScatter(ctx, w, h);
+      else if (kind === "frobenius") drawFrobenius(ctx, w, h);
+      else if (kind === "perm") drawPerm(ctx, w, h);
       else drawGrid(ctx, w, h);
       return;
     }

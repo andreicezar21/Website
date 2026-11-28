@@ -412,6 +412,41 @@ h1.name {
 
 .paper-links {
   margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* "Preprint · not refereed" badge on research cards */
+.paper-status {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--violet-text);
+  border: 1px solid rgba(139, 124, 246, 0.35);
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+/* one-line framing under a section head */
+.sec-note {
+  max-width: 70ch;
+  margin: calc(-1 * clamp(1.2rem, 3vh, 2rem)) 0 clamp(1.6rem, 4vh, 2.4rem);
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* secondary download buttons (code, sources) */
+.btn.ghost {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.btn.ghost:hover {
+  color: var(--accent);
 }
 
 .paper-num {
