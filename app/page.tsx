@@ -46,11 +46,17 @@ function PaperCard({ p }: { p: Project }) {
           <a className="btn" href={asset(p.pdf)} target="_blank" rel="noreferrer">
             PDF ↗
           </a>
-          {p.links?.map((l) => (
-            <a className="btn ghost" href={asset(l.href)} key={l.label} download>
-              {l.label} ↓
-            </a>
-          ))}
+          {p.links?.map((l) =>
+            /^https?:\/\//.test(l.href) ? (
+              <a className="btn ghost" href={l.href} key={l.label} target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ) : (
+              <a className="btn ghost" href={asset(l.href)} key={l.label} download>
+                {l.label} ↓
+              </a>
+            ),
+          )}
         </div>
       </div>
       <a

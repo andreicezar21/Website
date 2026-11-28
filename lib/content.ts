@@ -48,7 +48,7 @@ export interface Project {
     | "frobenius"
     | "perm";
   status?: string; // short mono badge, e.g. "Preprint · not refereed"
-  links?: { label: string; href: string }[]; // extra downloads (code, sources) after the PDF button
+  links?: { label: string; href: string }[]; // extra buttons after the PDF: /files → download, https:// → opens in a new tab
 }
 
 // Original results — shown in their own section above the CV.
@@ -65,6 +65,7 @@ export const research: Project[] = [
     thumb: "/projects/thumbs/sparse5-F2.png",
     motif: "frobenius",
     links: [
+      { label: "Code on GitHub", href: "https://github.com/andreicezar21/My-Papers/tree/main/research/5-sparsity-F2" },
       { label: "Lean 4 project", href: "/projects/files/sparse5-F2-lean.zip" },
       { label: "Scripts", href: "/projects/files/sparse5-F2-scripts.zip" },
       { label: "LaTeX", href: "/projects/files/sparse5-F2-source.zip" },
@@ -82,6 +83,7 @@ export const research: Project[] = [
     thumb: "/projects/thumbs/gnq-Q61-Q63.png",
     motif: "perm",
     links: [
+      { label: "Code on GitHub", href: "https://github.com/andreicezar21/My-Papers/tree/main/research/gnq-questions-6.1-6.3" },
       { label: "Scripts & certificates", href: "/projects/files/gnq-Q61-Q63-scripts.zip" },
       { label: "LaTeX", href: "/projects/files/gnq-Q61-Q63-source.zip" },
     ],
